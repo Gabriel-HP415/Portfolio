@@ -34,9 +34,26 @@ export const projectThumbFallbacks: Record<string, string> = {
 
 export const projects: Project[] = [
   {
+    id: 'maintix',
+    title: 'Maintix – Hệ thống quản lý bảo trì thiết bị (CMMS)',
+    thumbnail: publicAsset('images/projects/maintix.svg'),
+    thumbnailFallback: publicAsset('images/projects/maintix.svg'),
+    stack: ['React', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL'],
+    github: 'https://github.com/Gabriel-HP415/Maintix',
+    impact: 'Dự án thực tập tại UTH: quản lý bảo trì thiết bị với giao diện web, REST API và cập nhật dữ liệu thời gian thực.',
+    problem: 'Cần hệ thống hỗ trợ quản lý và theo dõi công tác bảo trì thiết bị tập trung.',
+    solution: 'Tham gia hệ thống full-stack; đóng góp phát triển dashboard người dùng và chức năng đăng ký, xác thực với React, TypeScript, Java và Spring Boot.',
+    technologies: 'React, TypeScript, Java, Spring Boot, PostgreSQL, JWT, WebSocket/STOMP, Redis, MinIO và Docker Compose.',
+    challenges: 'Tích hợp giao diện với REST API và chức năng xác thực trong hệ thống full-stack.',
+    results: 'Dự án gồm 14 trang giao diện và 41 REST API. Đây là quy mô tổng thể của dự án, không phải số lượng chức năng cá nhân thực hiện.',
+    learned: 'Kinh nghiệm phối hợp phát triển frontend và backend, tích hợp API và xác thực.',
+    featured: true,
+  },
+
+  {
     id: 'aura',
     title: 'AURA — Hệ thống sàng lọc sức khỏe mạch máu võng mạc',
-    thumbnail: publicAsset('images/projects/aura.jpg'),
+    thumbnail: publicAsset('images/projects/aura-design.svg'),
     thumbnailFallback: auraThumbFallback,
     stack: ['Microservices', 'AI/ML', 'Java', 'Spring Boot', 'Docker'],
     github: 'https://github.com/IT-JuanDoo/AURA-Retinal-Screening-System',
@@ -58,7 +75,7 @@ export const projects: Project[] = [
   {
     id: 'car-rental',
     title: 'CarRental — Website thuê xe tự lái',
-    thumbnail: publicAsset('images/projects/car-rental.jpg'),
+    thumbnail: publicAsset('images/projects/car-rental-design.svg'),
     thumbnailFallback: carRentalThumbFallback,
     stack: ['PHP', 'MySQL', 'Tailwind CSS', 'VNPAY'],
     github: 'https://github.com/Gabriel-HP415/laptrinhweb',
@@ -80,7 +97,7 @@ export const projects: Project[] = [
   {
     id: 'messzola',
     title: 'MessZola — Ứng dụng nhắn tin thời gian thực',
-    thumbnail: publicAsset('images/projects/messzola.jpg'),
+    thumbnail: publicAsset('images/projects/messzola-design.svg'),
     thumbnailFallback: realtimeChatThumbFallback,
     stack: ['Node.js', 'Express', 'WebSocket', 'WebRTC'],
     github: 'https://github.com/Gabriel-HP415/laptrinhmang-CuoiKy',
@@ -102,7 +119,7 @@ export const projects: Project[] = [
   {
     id: 'hydromate',
     title: 'HydroMate — Nhắc nhở và theo dõi uống nước',
-    thumbnail: publicAsset('images/projects/hydromate.jpg'),
+    thumbnail: publicAsset('images/projects/hydromate-design.svg'),
     thumbnailFallback: hydromateThumbFallback,
     stack: ['Kotlin', 'Android', 'Room', 'MVVM'],
     github: 'https://github.com/JunnDung/HydroMate',
@@ -124,7 +141,7 @@ export const projects: Project[] = [
   {
     id: 'skincare',
     title: 'Skin Care — Quản lý dịch vụ chăm sóc da',
-    thumbnail: publicAsset('images/projects/skincare.jpg'),
+    thumbnail: publicAsset('images/projects/skincare-design.svg'),
     thumbnailFallback: skincareThumbFallback,
     stack: ['Java', 'Spring Boot', 'MySQL', 'REST'],
     inProgress: true,
@@ -141,3 +158,5 @@ export const projects: Project[] = [
     featured: true,
   },
 ]
+
+

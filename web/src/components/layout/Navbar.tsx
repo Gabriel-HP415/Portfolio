@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react'
+import { Download, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { profile } from '../../data/profile'
 import { navLinks } from '../../data/navigation'
@@ -40,8 +40,8 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href={profile.social.email} variant="primary" className="!px-4 !py-2 text-sm hidden sm:inline-flex">
-            Gửi email
+          <Button href={profile.cv} download="Nong-Hung-Phi-CV.pdf" variant="primary" className="!px-4 !py-2 text-sm hidden sm:inline-flex">
+            <Download size={15}/> Tải CV
           </Button>
           <button
             type="button"
@@ -72,3 +72,4 @@ export function Navbar() {
     </header>
   )
 }
+

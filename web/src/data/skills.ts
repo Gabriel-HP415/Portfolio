@@ -1,8 +1,8 @@
 export const skillGroups = [
-  { title: 'Backend', skills: ['Java', 'Spring Boot', 'PHP', 'Node.js', 'Express', 'REST API'] },
-  { title: 'Frontend', skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
-  { title: 'Cơ sở dữ liệu', skills: ['MySQL', 'SQLite', 'Thiết kế cơ sở dữ liệu'] },
-  { title: 'Công cụ và công nghệ khác', skills: ['Git', 'GitHub', 'Docker', 'WebSocket', 'Python', 'C++', 'Android'] },
+  { title: 'Backend', skills: ['Java', 'Spring Boot', 'REST API', 'PHP', 'Node.js', 'Express'] },
+  { title: 'Frontend', skills: ['React', 'TypeScript', 'HTML', 'CSS', 'JavaScript', 'Tailwind CSS'] },
+  { title: 'Cơ sở dữ liệu', skills: ['PostgreSQL', 'SQL', 'Flyway', 'MySQL', 'SQLite'] },
+  { title: 'Công cụ & cộng tác', skills: ['Git', 'GitHub', 'Docker Compose', 'WebSocket', 'Làm việc nhóm'] },
 ]
-
 export const marqueeTech = skillGroups.flatMap(group => group.skills)
+

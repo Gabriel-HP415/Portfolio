@@ -55,4 +55,17 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
   }
 }
 
+/** Optional webmail composer, without linking the visitor's account to this portfolio. */
+export function gmailComposeUrl({ name, email, message }: ContactPayload): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: profile.email,
+    su: 'Liên hệ từ ' + name,
+    body: 'Người gửi: ' + name + '\nEmail: ' + email + '\n\n' + message,
+  })
+  return 'https://mail.google.com/mail/?' + params.toString()
+}
+
 export const contactFallbackEmail = profile.email
+
