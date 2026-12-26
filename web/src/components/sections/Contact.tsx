@@ -35,10 +35,9 @@ export function Contact() {
       try {
         openMailtoContact(payload)
         setStatus('success')
-        form.reset()
       } catch {
         setStatus('error')
-        setErrorMessage(`Could not open email. Contact ${contactFallbackEmail}`)
+        setErrorMessage(`Không mở được ứng dụng email. Vui lòng gửi thư đến ${contactFallbackEmail}`)
       }
       return
     }
@@ -49,16 +48,16 @@ export function Contact() {
       form.reset()
     } catch {
       setStatus('error')
-      setErrorMessage(`Send failed. Try ${contactFallbackEmail}`)
+      setErrorMessage(`Gửi không thành công. Vui lòng gửi thư đến ${contactFallbackEmail}`)
     }
   }
 
   return (
     <section id="contact" className="section-padding">
       <SectionHeader
-        label="Connect"
-        title="Let's build something impactful together"
-        description="Backend Developer Intern — open to opportunities."
+        label="Liên hệ"
+        title="Kết nối với mình"
+        description="Bạn có thể liên hệ với mình để trao đổi về công việc Backend hoặc Fullstack."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -66,12 +65,13 @@ export function Contact() {
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
+          onInput={() => { if (status !== 'loading') setStatus('idle') }}
           onSubmit={handleSubmit}
           className="glass rounded-xl p-8 space-y-5"
         >
           <div>
             <label htmlFor="contact-name" className="text-label-caps text-on-surface-variant block mb-2">
-              Name
+              Họ tên
             </label>
             <input
               id="contact-name"
@@ -79,7 +79,7 @@ export function Contact() {
               required
               disabled={status === 'loading'}
               type="text"
-              placeholder="Your name"
+              placeholder="Tên của bạn"
               className="w-full rounded-lg border border-outline-variant/30 bg-surface-container-lowest px-4 py-3 text-on-surface placeholder:font-mono placeholder:text-sm focus:border-primary-container focus:outline-none focus:ring-1 focus:ring-primary-container disabled:opacity-60"
             />
           </div>
@@ -99,7 +99,7 @@ export function Contact() {
           </div>
           <div>
             <label htmlFor="contact-message" className="text-label-caps text-on-surface-variant block mb-2">
-              Message
+              Nội dung
             </label>
             <textarea
               id="contact-message"
@@ -107,7 +107,7 @@ export function Contact() {
               required
               disabled={status === 'loading'}
               rows={4}
-              placeholder="Tell me about the role..."
+              placeholder="Bạn muốn trao đổi điều gì?"
               className="w-full rounded-lg border border-outline-variant/30 bg-surface-container-lowest px-4 py-3 text-on-surface placeholder:font-mono placeholder:text-sm focus:border-primary-container focus:outline-none focus:ring-1 focus:ring-primary-container resize-none disabled:opacity-60"
             />
           </div>
@@ -115,7 +115,7 @@ export function Contact() {
           {status === 'success' && (
             <p className="flex items-center gap-2 text-sm text-primary-container">
               <CheckCircle2 size={18} />
-              {useApi ? "Message sent — I'll reply soon." : 'Email opened — press Send to deliver.'}
+              {useApi ? "Đã gửi tin nhắn. Cảm ơn bạn!" : 'Hãy nhấn Gửi trong ứng dụng email. Nếu ứng dụng không mở, bạn có thể sao chép nội dung và gửi trực tiếp đến địa chỉ bên dưới.'}
             </p>
           )}
           {status === 'error' && (
@@ -132,15 +132,15 @@ export function Contact() {
           >
             {status === 'loading' ? (
               <>
-                <Loader2 size={18} className="animate-spin" /> Sending...
+                <Loader2 size={18} className="animate-spin" /> Đang gửi…
               </>
             ) : status === 'success' ? (
               <>
-                <CheckCircle2 size={18} /> Done
+                <CheckCircle2 size={18} /> {useApi ? "Đã gửi" : "Mở lại ứng dụng email"}
               </>
             ) : (
               <>
-                <Send size={18} /> Send message
+                <Send size={18} /> {useApi ? "Gửi tin nhắn" : "Mở ứng dụng email"}
               </>
             )}
           </button>
@@ -150,7 +150,7 @@ export function Contact() {
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="flex flex-col justify-center gap-6"
+          className="flex flex-col justify-center gap-6 wrap-anywhere"
         >
           <p className="text-lg text-on-surface-variant">
             <a href={profile.social.email} className="text-primary-container hover:underline">
@@ -181,17 +181,7 @@ export function Contact() {
           >
             facebook.com/nong.hungphi.412005
           </a>
-          <div className="font-mono text-sm text-on-surface-variant space-y-2">
-            <p>
-              <span className="text-secondary">status:</span> available for internship
-            </p>
-            <p>
-              <span className="text-secondary">location:</span> Vietnam · remote OK
-            </p>
-            <p>
-              <span className="text-secondary">response:</span> &lt; 48h
-            </p>
-          </div>
+
         </motion.div>
       </div>
     </section>

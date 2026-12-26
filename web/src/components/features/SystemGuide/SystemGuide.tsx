@@ -18,10 +18,8 @@ export function SystemGuide() {
   } = useSystemGuide()
 
   const [controlsOpen, setControlsOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => setMounted(true), [])
 
   useEffect(() => {
     if (!controlsOpen) return
@@ -37,7 +35,6 @@ export function SystemGuide() {
 
   const bubblePlacement = 'left' as const
 
-  if (!mounted) return null
 
   if (!visible) {
     return (

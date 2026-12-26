@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="border-t border-outline-variant/10 bg-surface py-16">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-6 px-6 md:flex-row">
         <p className="text-label-caps text-on-surface">
-          © {new Date().getFullYear()} {profile.name}. Built with precision.
+          © {new Date().getFullYear()} {profile.name}
         </p>
         <ul className="flex flex-wrap items-center justify-center gap-6">
           <li>

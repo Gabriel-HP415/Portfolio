@@ -27,7 +27,7 @@ export function Navbar() {
           {profile.tagline}
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-2 lg:gap-8 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -40,14 +40,15 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href="#contact" variant="primary" className="!px-4 !py-2 text-sm hidden sm:inline-flex">
-            Connect
+          <Button href={profile.social.email} variant="primary" className="!px-4 !py-2 text-sm hidden sm:inline-flex">
+            Gửi email
           </Button>
           <button
             type="button"
             className="md:hidden text-on-surface p-2"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-label="Mở hoặc đóng trình đơn"
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

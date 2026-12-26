@@ -35,7 +35,7 @@ export const projectThumbFallbacks: Record<string, string> = {
 export const projects: Project[] = [
   {
     id: 'aura',
-    title: 'AURA — Hệ thống Sàng lọc Sức khỏe Mạch máu Võng mạc',
+    title: 'AURA — Hệ thống sàng lọc sức khỏe mạch máu võng mạc',
     thumbnail: publicAsset('images/projects/aura.jpg'),
     thumbnailFallback: auraThumbFallback,
     stack: ['Microservices', 'AI/ML', 'Java', 'Spring Boot', 'Docker'],
@@ -51,19 +51,19 @@ export const projects: Project[] = [
     challenges:
       'Phân ranh giới service, quản lý job AI chạy lâu và đồng bộ luồng dữ liệu giữa các service.',
     results:
-      'Hoàn thiện luồng sàng lọc từ upload ảnh đến kết quả phân tích sức khỏe mạch máu võng mạc.',
-    learned: 'Microservices phù hợp khi AI, dữ liệu và giao diện có nhu cầu scale và release khác nhau.',
+      'Hoàn thiện luồng sàng lọc từ tải ảnh lên đến kết quả phân tích sức khỏe mạch máu võng mạc.',
+    learned: 'Microservices phù hợp khi các thành phần xử lý AI, dữ liệu và giao diện cần mở rộng và cập nhật độc lập.',
     featured: true,
   },
   {
     id: 'car-rental',
-    title: '🚗 CarRental — Website Thuê Xe Tự Lái',
+    title: 'CarRental — Website thuê xe tự lái',
     thumbnail: publicAsset('images/projects/car-rental.jpg'),
     thumbnailFallback: carRentalThumbFallback,
     stack: ['PHP', 'MySQL', 'Tailwind CSS', 'VNPAY'],
     github: 'https://github.com/Gabriel-HP415/laptrinhweb',
     impact:
-      'Website cho thuê xe tự lái: đặt xe, thanh toán VNPAY, đánh giá; user vừa thuê vừa đăng xe cho thuê.',
+      'Website cho thuê xe tự lái: đặt xe, thanh toán VNPAY, đánh giá; người dùng có thể thuê xe và đăng xe cho thuê.',
     problem:
       'Thiếu nền tảng tập trung cho đặt xe, kiểm tra trùng lịch và thanh toán; admin/host/user cần phân quyền rõ.',
     solution:
@@ -79,13 +79,13 @@ export const projects: Project[] = [
   },
   {
     id: 'messzola',
-    title: '💬 MessZola — App Nhắn Tin Real-Time',
+    title: 'MessZola — Ứng dụng nhắn tin thời gian thực',
     thumbnail: publicAsset('images/projects/messzola.jpg'),
     thumbnailFallback: realtimeChatThumbFallback,
     stack: ['Node.js', 'Express', 'WebSocket', 'WebRTC'],
     github: 'https://github.com/Gabriel-HP415/laptrinhmang-CuoiKy',
     impact:
-      'Ứng dụng chat thời gian thực (đồ án Lập trình Mạng): nhắn 1-1/nhóm, gọi video, gửi file, typing indicator.',
+      'Ứng dụng chat thời gian thực (đồ án Lập trình Mạng): nhắn 1-1/nhóm, gọi video, gửi file, hiển thị trạng thái đang nhập.',
     problem:
       'Cần demo đầy đủ kiến thức mạng: HTTP REST, WebSocket, peer connection và lưu trữ tin nhắn bền vững.',
     solution:
@@ -101,18 +101,18 @@ export const projects: Project[] = [
   },
   {
     id: 'hydromate',
-    title: '💧 HydroMate — Nhắc nhở & Theo dõi Uống nước',
+    title: 'HydroMate — Nhắc nhở và theo dõi uống nước',
     thumbnail: publicAsset('images/projects/hydromate.jpg'),
     thumbnailFallback: hydromateThumbFallback,
     stack: ['Kotlin', 'Android', 'Room', 'MVVM'],
     github: 'https://github.com/JunnDung/HydroMate',
     demo: 'https://www.figma.com/design/JN0qfdtBa8DQmStykPkG8H/LTTBDiDong?node-id=0-1',
     impact:
-      'Ứng dụng Android (Kotlin) nhắc nhở uống nước thông minh, theo dõi lượng nước và gợi ý mục tiêu — đồ án LTTBĐ.',
+      'Ứng dụng Android (Kotlin) nhắc nhở uống nước thông minh, theo dõi lượng nước và gợi ý mục tiêu — đồ án lập trình di động.',
     problem:
       'Người dùng khó duy trì thói quen uống đủ nước; app báo thức thông thường không thích ứng thói quen.',
     solution:
-      'Nhắc nhở theo lịch, ghi nhận lượng nước, biểu đồ ngày/tuần/tháng, gợi ý mục tiêu theo profile.',
+      'Nhắc nhở theo lịch, ghi nhận lượng nước, biểu đồ ngày/tuần/tháng, gợi ý mục tiêu theo hồ sơ cá nhân.',
     technologies:
       'Kotlin, Android SDK, Room/SQLite, MVVM, Notification, Material UI theo Figma.',
     challenges: 'Thông báo nền ổn định, lưu lịch sử và state cho biểu đồ thống kê.',
@@ -123,7 +123,7 @@ export const projects: Project[] = [
   },
   {
     id: 'skincare',
-    title: '🧴 Skin Care Service Management System',
+    title: 'Skin Care — Quản lý dịch vụ chăm sóc da',
     thumbnail: publicAsset('images/projects/skincare.jpg'),
     thumbnailFallback: skincareThumbFallback,
     stack: ['Java', 'Spring Boot', 'MySQL', 'REST'],
@@ -136,7 +136,7 @@ export const projects: Project[] = [
       'Thiết kế module quản lý dịch vụ, đặt lịch, hồ sơ khách và phân quyền staff/admin (đang triển khai).',
     technologies: 'Spring Boot, MySQL, REST API, JPA — kiến trúc backend-first.',
     challenges: 'Mô hình lịch hẹn trùng ca, gói dịch vụ combo và workflow trạng thái đơn dịch vụ.',
-    results: 'Đã hoàn thành phần thiết kế & scaffold; các module nghiệp vụ đang được bổ sung.',
+    results: 'Đã hoàn thành phần thiết kế và khung ứng dụng; các module nghiệp vụ đang được bổ sung.',
     learned: 'Ưu tiên domain model (appointment + service catalog) trước khi làm UI chi tiết.',
     featured: true,
   },

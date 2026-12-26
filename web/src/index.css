@@ -19,9 +19,9 @@
   --color-outline-variant: #3f484e;
   --color-surface-tint: #7bd1fa;
 
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
-  --font-subtitle: 'Poppins', system-ui, sans-serif;
+  --font-subtitle: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --spacing-md: 24px;
@@ -33,6 +33,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 68px;
   }
 
   body {
@@ -90,7 +91,7 @@
   }
 
   .section-padding {
-    @apply py-16 md:py-20 border-t border-outline-variant/10;
+    @apply py-12 md:py-16 border-t border-outline-variant/10;
   }
 }
 

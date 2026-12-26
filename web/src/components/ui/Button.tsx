@@ -32,7 +32,7 @@ export function Button({
   const classes = `inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium transition-all duration-200 ${variants[variant]} ${className}`
 
   if (href) {
-    const { href: _h, ...anchorProps } = props as LinkProps
+    const anchorProps = props as AnchorHTMLAttributes<HTMLAnchorElement>
     return (
       <a href={href} className={classes} {...anchorProps}>
         {children}

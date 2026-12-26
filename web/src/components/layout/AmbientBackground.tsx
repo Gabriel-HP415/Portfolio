@@ -1,6 +1,5 @@
 import { useMouseGlow } from '../../hooks/useMouseGlow'
 
-const FLOATERS = ['{ }', '</>', 'API', 'SQL', 'JWT', 'REST']
 
 export function AmbientBackground() {
   const { position, enabled } = useMouseGlow()
@@ -22,27 +21,7 @@ export function AmbientBackground() {
       />
     )}
 
-    {FLOATERS.map((label, i) => (
-      <span
-        key={label}
-        className="fixed font-mono text-xs text-primary-container/20 pointer-events-none z-0 select-none"
-        style={{
-          top: `${15 + i * 12}%`,
-          left: `${8 + (i % 3) * 28}%`,
-          animation: `float ${5 + i}s ease-in-out infinite alternate`,
-          animationDelay: `${i * 0.5}s`,
-        }}
-      >
-        {label}
-      </span>
-    ))}
 
-    <style>{`
-      @keyframes float {
-        from { transform: translateY(0) rotate(-2deg); }
-        to { transform: translateY(-12px) rotate(2deg); }
-      }
-    `}</style>
   </>
   )
 }

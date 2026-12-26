@@ -15,9 +15,9 @@ export function isContactConfigured(): boolean {
 
 /** Opens Gmail / Outlook / Mail app with message pre-filled — zero config. */
 export function openMailtoContact({ name, email, message }: ContactPayload): void {
-  const subject = encodeURIComponent(`Portfolio contact from ${name}`)
+  const subject = encodeURIComponent(`Liên hệ từ ${name}`)
   const body = encodeURIComponent(
-    `From: ${name}\nReply-to: ${email}\n\n${message}`,
+    `Người gửi: ${name}\nEmail: ${email}\n\n${message}`,
   )
   window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
 }
@@ -39,8 +39,8 @@ export async function sendContactEmail(payload: ContactPayload): Promise<void> {
       name: payload.name,
       email: payload.email,
       message: payload.message,
-      subject: `Portfolio — message from ${payload.name}`,
-      from_name: 'Portfolio Contact',
+      subject: `Portfolio — Tin nhắn từ ${payload.name}`,
+      from_name: 'Liên hệ qua portfolio',
       replyto: payload.email,
     }),
   })

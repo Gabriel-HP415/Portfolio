@@ -14,9 +14,11 @@ export function useTypingEffect(phrases: readonly string[], typingMs = 80, delet
     }
 
     if (isDeleting && text === '') {
-      setIsDeleting(false)
-      setPhraseIndex((i) => (i + 1) % phrases.length)
-      return
+      const timeout = setTimeout(() => {
+        setIsDeleting(false)
+        setPhraseIndex((i) => (i + 1) % phrases.length)
+      }, 0)
+      return () => clearTimeout(timeout)
     }
 
     const timeout = setTimeout(

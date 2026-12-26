@@ -12,9 +12,8 @@ export function Projects() {
   return (
     <section id="projects" className="section-padding">
       <SectionHeader
-        label="Selected works"
-        title="Projects that prove impact"
-        description="Each case study follows how recruiters evaluate engineering work: problem → solution → measurable results."
+        label="Dự án"
+        title="Các dự án mình đã thực hiện"
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -48,7 +47,7 @@ export function Projects() {
             </div>
             <div className="p-6">
               <h3 className="font-display text-xl font-semibold text-on-surface">{project.title}</h3>
-              <p className="mt-2 font-mono text-xs text-primary-container">{project.impact}</p>
+              <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{project.impact}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <span
@@ -78,7 +77,7 @@ export function Projects() {
                     className="inline-flex items-center gap-2 rounded-lg border border-outline-variant/40 px-4 py-2 text-sm hover:border-primary-container/50 transition-colors"
                   >
                     <ExternalLink size={16} />
-                    {project.demo.includes('figma.com') ? 'Figma' : 'Live Demo'}
+                    {project.demo.includes('figma.com') ? 'Figma' : 'Xem bản thử'}
                   </a>
                 )}
                 <button
@@ -86,7 +85,7 @@ export function Projects() {
                   onClick={() => setSelected(project)}
                   className="inline-flex items-center gap-2 rounded-lg bg-primary-container/20 text-primary-container px-4 py-2 text-sm hover:bg-primary-container/30 transition-colors"
                 >
-                  Case study
+                  Xem chi tiết
                 </button>
               </div>
             </div>

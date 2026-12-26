@@ -45,7 +45,7 @@ export const education = {
   institution: profile.university,
   institutionEn: profile.universityEn,
   logo: publicAsset('images/uth-logo.png'),
-  period: `${profile.studyStartYear} — Present`,
+  period: `${profile.graduation}`,
   focus: 'Software Engineering · Backend Systems',
 }
 

@@ -79,9 +79,11 @@ export function useSystemGuide() {
   const hintsRef = useRef(hintsEnabled)
   const visibleRef = useRef(visible)
 
-  activeSectionRef.current = activeSection
-  hintsRef.current = hintsEnabled
-  visibleRef.current = visible
+  useEffect(() => {
+    activeSectionRef.current = activeSection
+    hintsRef.current = hintsEnabled
+    visibleRef.current = visible
+  }, [activeSection, hintsEnabled, visible])
 
   const setVisible = useCallback((value: boolean) => {
     setVisibleState(value)

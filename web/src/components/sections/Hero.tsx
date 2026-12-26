@@ -1,88 +1,27 @@
-import { motion } from 'framer-motion'
-import { Download, Mail, Terminal } from 'lucide-react'
+import { ArrowDown, Github } from 'lucide-react'
 import { profile } from '../../data/profile'
-import { useTypingEffect } from '../../hooks/useTypingEffect'
 import { Button } from '../ui/Button'
 
-const longestPhrase = profile.typingPhrases.reduce((a, b) => (a.length >= b.length ? a : b))
-
 export function Hero() {
-  const typed = useTypingEffect(profile.typingPhrases)
-
   return (
-    <section id="hero" className="relative flex min-h-[90vh] flex-col items-center gap-12 pt-28 pb-20 lg:flex-row lg:gap-16 lg:pt-32">
-      <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        className="flex w-full min-w-0 flex-col items-start gap-6 lg:w-1/2 lg:max-w-none"
-      >
-        <span className="text-label-caps rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1 text-secondary">
-          Backend Engineer Portfolio
-        </span>
-
-        <h1 className="font-display text-4xl font-bold leading-tight text-on-surface md:text-6xl lg:text-7xl tracking-tight">
-          {profile.name}
-        </h1>
-
-        <p className="font-subtitle text-xl font-medium text-primary-container md:text-2xl">
-          {profile.role}
+    <section id="hero" className="grid items-center gap-12 pt-32 pb-16 lg:grid-cols-[1.4fr_1fr] lg:pt-40 lg:pb-24">
+      <div>
+        <p className="text-label-caps text-secondary">Xin chào, mình là</p>
+        <h1 className="font-display mt-4 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight">{profile.name}</h1>
+        <p className="mt-5 text-xl sm:text-2xl font-semibold text-primary-container">{profile.role}</p>
+        <p className="mt-5 max-w-[36rem] text-on-surface-variant leading-relaxed text-lg">
+          Mình đã tốt nghiệp ngành {profile.major} tại {profile.university}.
+          Mình xây dựng API với Java, Spring Boot và PHP, thiết kế cơ sở dữ liệu MySQL và phát triển giao diện web với React và CSS.
         </p>
-
-        <div className="relative w-full max-w-2xl border-l-2 border-primary-container pl-4 min-h-[5.5rem] sm:min-h-[3.25rem]">
-          <p
-            className="text-lg leading-snug text-on-surface-variant invisible select-none pointer-events-none"
-            aria-hidden="true"
-          >
-            {longestPhrase}
-          </p>
-          <p className="absolute top-0 left-0 pl-4 text-lg leading-snug text-on-surface-variant">
-            <span className="font-mono text-primary-container">{'>'} </span>
-            <span>{typed}</span>
-            <span className="animate-pulse text-primary-container">|</span>
-          </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href="#projects">Xem dự án <ArrowDown size={17} /></Button>
+          <Button href={profile.github} variant="ghost"><Github size={18} /> GitHub</Button>
         </div>
-
-        <div className="flex flex-wrap gap-3">
-          <Button href="#projects">View Projects</Button>
-          <Button href={profile.cvPath} variant="ghost">
-            <Download size={18} /> Download CV
-          </Button>
-          <Button href="#contact" variant="outline">
-            <Mail size={18} /> Contact Me
-          </Button>
-        </div>
-
-        <p className="flex w-full max-w-2xl items-start gap-2 font-mono text-sm leading-relaxed text-on-surface-variant">
-          <Terminal size={16} className="mt-0.5 shrink-0 text-primary-container" />
-          <span className="min-w-0 flex-1">
-            {profile.major} · Focused on APIs, databases &amp; scalable architecture
-          </span>
-        </p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container lg:h-[520px] lg:w-1/2"
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-container/10 via-transparent to-secondary/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent" />
-
-        <div className="relative z-10 flex flex-col items-center gap-6">
-          <div className="flex h-36 w-36 items-center justify-center rounded-full border border-primary-container/30 bg-surface/50 shadow-[0_0_60px_rgba(125,211,252,0.15)] backdrop-blur-md">
-            <div className="relative">
-              <div className="absolute -inset-2 rounded-full border border-dashed border-primary-container/40 animate-spin [animation-duration:20s]" />
-              <span className="font-mono text-5xl text-primary-container">{'</>'}</span>
-            </div>
-          </div>
-          <div className="flex gap-4">
-            <div className="h-1 w-16 rounded bg-gradient-to-r from-transparent to-primary-container" />
-            <div className="h-1 w-16 rounded bg-gradient-to-l from-transparent to-secondary" />
-          </div>
-        </div>
-      </motion.div>
+      </div>
+      <div aria-hidden="true" className="hidden lg:grid place-items-center relative aspect-[4/3] rounded-3xl border border-primary-container/20 bg-gradient-to-br from-primary-container/10 to-secondary/5">
+        <div className="absolute w-3/5 aspect-square rounded-full border border-primary-container/20 ring-30 ring-primary-container/5" />
+        <span className="font-mono text-7xl tracking-tighter font-bold"><span className="text-primary-container">&lt;</span>NHP<span className="text-secondary">/&gt;</span></span>
+      </div>
     </section>
   )
 }
