@@ -20,7 +20,7 @@ export function Experience() {
           <p className="text-label-caps text-secondary">2023–2026 / HỌC VẤN</p>
           <h3>{education.degree}</h3>
           <p className="text-on-surface-variant">{education.institution}</p>
-          <img src={education.logo} alt="Logo trường UTH" className="mt-5 w-16 bg-white p-2 rounded-xl" loading="lazy"/>
+          <img src={education.logo} alt="Logo trường UTH" className="mt-5 w-44 sm:w-48 max-w-full h-auto object-contain bg-white p-3 rounded-xl" loading="lazy"/>
         </article>
       </div>
     </section>
